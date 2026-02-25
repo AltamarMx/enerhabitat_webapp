@@ -23,7 +23,7 @@ from pathlib import Path
 
 commit_hash, branch = get_git_info(short=True)
 message_md = Path(__file__).parent / "message.md"
-message_content = ui.markdown(message_md.read_text())
+message_content = ui.markdown(message_md.read_text(encoding="utf-8"))
 build_text = f"{commit_hash} ({branch})"
 
 footer_tag = ui.tags.footer(
@@ -37,7 +37,7 @@ eh.config.Nx = 200
 app_ui = ui.page_fluid(
     ui.modal(
         message_content,
-        title="EnerHabitat V0.9.0",
+        title="EnerHabitat V2.9.0",
         easy_close=True,
         footer=footer_tag,
     ),
